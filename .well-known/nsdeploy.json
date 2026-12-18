@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "safeskill",
+        "safeskill_assistant"
+      ],
+      "front_man": "safeskill_assistant",
+      "network": "safeskill",
+      "url": "safeskill"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

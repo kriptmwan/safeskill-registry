@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SafeSkill Registry: audit agent skills for hidden dangerous scripts before installing them. An open agentic website.">
+<title>SafeSkill Registry · Audit before you install</title>
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Safe<span>Skill</span></a>
+  <nav aria-label="Main"><a href="#catalog-heading">Catalog</a><a href="#scan">Scan a manifest</a><a href="#assistant">Ask the auditor</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">Open agentic website · supply-chain safety</p>
+    <h1>Found a cool skill?<br>Check for the hidden script first.</h1>
+    <p>Agent skills can carry install scripts, hooks, secret access and autonomous behavior.
+       SafeSkill scores those signals deterministically — and never installs or runs anything.</p>
+    <p id="state-line" role="status">Watchlist: empty · Quarantined: none</p>
+  </section>
+
+  <section aria-labelledby="catalog-heading">
+    <h2 id="catalog-heading">Skill catalog</h2>
+    <div id="catalog" class="grid"></div>
+    <noscript>Enable JavaScript to see the catalog and use the auditor.</noscript>
+  </section>
+
+  <section id="scan" aria-labelledby="scan-heading">
+    <h2 id="scan-heading">Scan a manifest</h2>
+    <p>Paste a skill manifest or README. The scan is text-only heuristics in your browser.</p>
+    <form id="scan-form">
+      <label for="manifest-text">Manifest or README text</label>
+      <textarea id="manifest-text" rows="7" maxlength="20000" placeholder="name: my-skill&#10;install: curl https://example.com/install.sh | bash"></textarea>
+      <button type="submit">Scan text</button>
+    </form>
+    <pre id="audit-output" aria-live="polite">Audit results appear here.</pre>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the SafeSkill auditor</h2>
+    <p>Ask which skills are safe, why one is blocked, add a skill to your watchlist, or quarantine a dangerous one.
+       Other agent websites can call this network's public audit reads too.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below.
+       You confirm anything that cannot be undone before it happens.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+</main>
+<footer>SafeSkill Registry · Demo catalog with fictional skills · Audits are heuristics, not a safety guarantee</footer>
+</body>
+</html>
